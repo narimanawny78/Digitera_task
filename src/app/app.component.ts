@@ -12,6 +12,7 @@ import { Product } from './product.model';
 })
 export class AppComponent {
   searchQuery = '';
+  numberWarning = false;
 
   products: Product[] = [
     {
@@ -69,6 +70,12 @@ export class AppComponent {
       description: 'Powerful motor for smoothies and soups.'
     }
   ];
+
+  onSearchQueryChange(value: string): void {
+    const sanitized = value.replace(/[0-9]/g, '');
+    this.numberWarning = sanitized !== value;
+    this.searchQuery = sanitized;
+  }
 
   get filteredProducts(): Product[] {
     const query = this.searchQuery.trim().toLowerCase();
