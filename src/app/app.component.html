@@ -14,13 +14,17 @@
       <span class="search-icon">🔍</span>
       <input
         type="text"
-        [(ngModel)]="searchQuery"
-        placeholder="Search products... (type something!)"
+        [ngModel]="searchQuery"
+        (ngModelChange)="onSearchQueryChange($event)"
+        placeholder="Search products... (numbers are not allowed)"
         class="search-input"
       />
     </div>
     <p class="search-hint" *ngIf="searchQuery">
       🔎 Searching for "<strong>{{ searchQuery }}</strong>" — results update automatically.
+    </p>
+    <p class="search-warning" *ngIf="numberWarning">
+      ⚠️ Numbers are not allowed in product search. Numeric characters were removed.
     </p>
   </div>
 
